@@ -1,12 +1,17 @@
-# 🌍 World Meeting Planner
-Built by Katra
+# World Meeting Planner
 
-Stop guessing timezones. This tool tells you the perfect time to meet with anyone in the world.
+Hi, I'm Katra.
 
-Example:
-You in Nairobi want to meet at 5pm -> Your client in New York sees it as 9am. Perfect time!
+I kept messing up timezones. I'd say "let's meet at 5" and then realise for the other person it's 2am. Embarrassing.
 
-Cities: Nairobi, London, New York, Los Angeles, Dubai, Tokyo, Sydney, Paris, Toronto, Mumbai
+So I made this little tool. You type where you are, where they are, and what time you want to meet. It tells you what time it is for them, and if it's a good time or if they're probably asleep.
 
-How to run:
+My example I always use:
+Me in Nairobi at 5pm = friend in New York at 9am. That one works.
+
+It works for 40+ cities now - Berlin, Lagos, Chicago, Sydney, Tokyo, London, Dubai, you name it. Not just the 10 I started with.
+
+To try it:
 python planner.py
+
+Made with Python. V2. Still learning, still fixing things.
