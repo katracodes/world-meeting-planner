@@ -1,51 +1,70 @@
-# World Meeting Planner by Katra
-# Find the best time to meet across timezones
+# World Meeting Planner V2 by Katra
+# Now works for everywhere in the world
 
-print("🌍 WORLD MEETING PLANNER by Katra")
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+print("🌍 WORLD MEETING PLANNER by Katra - V2")
+print("Works for everywhere now")
 print("----------------------------------")
 
-# Timezones: City -> UTC offset
+# City name -> real world timezone
 cities = {
-    "Nairobi": 3,
-    "London": 0,
-    "New York": -5,
-    "Los Angeles": -8,
-    "Dubai": 4,
-    "Tokyo": 9,
-    "Sydney": 11,
-    "Paris": 1,
-    "Toronto": -5,
-    "Mumbai": 5
+    # Africa
+    "nairobi": "Africa/Nairobi", "lagos": "Africa/Lagos", "cairo": "Africa/Cairo",
+    "johannesburg": "Africa/Johannesburg", "accra": "Africa/Accra", "addis ababa": "Africa/Addis_Ababa",
+    # USA / Canada
+    "new york": "America/New_York", "los angeles": "America/Los_Angeles", "chicago": "America/Chicago",
+    "toronto": "America/Toronto", "vancouver": "America/Vancouver", "houston": "America/Chicago",
+    "miami": "America/New_York", "san francisco": "America/Los_Angeles",
+    # Europe
+    "london": "Europe/London", "paris": "Europe/Paris", "berlin": "Europe/Berlin",
+    "madrid": "Europe/Madrid", "rome": "Europe/Rome", "amsterdam": "Europe/Amsterdam",
+    "moscow": "Europe/Moscow", "dublin": "Europe/Dublin",
+    # Asia / Middle East
+    "dubai": "Asia/Dubai", "tokyo": "Asia/Tokyo", "mumbai": "Asia/Kolkata",
+    "singapore": "Asia/Singapore", "hong kong": "Asia/Hong_Kong", "seoul": "Asia/Seoul",
+    "bangkok": "Asia/Bangkok", "jakarta": "Asia/Jakarta", "manila": "Asia/Manila",
+    # Australia / Oceania
+    "sydney": "Australia/Sydney", "melbourne": "Australia/Melbourne", "auckland": "Pacific/Auckland",
+    # South America
+    "sao paulo": "America/Sao_Paulo", "mexico city": "America/Mexico_City", "buenos aires": "America/Argentina/Buenos_Aires",
+    "bogota": "America/Bogota", "lima": "America/Lima"
 }
 
-print("Available cities:", ", ".join(cities.keys()))
+print("Try any city: Berlin, Lagos, Chicago, Sydney, Tokyo, etc.")
 
-your_city = input("\nWhere are you? Type your city: ").title()
-client_city = input("Where is your client? Type their city: ").title()
+your_city = input("\nWhere are you? ").lower().strip()
+client_city = input("Where is your client? ").lower().strip()
 
 if your_city in cities and client_city in cities:
-    your_time = int(input(f"What time do you want to meet in {your_city}? (0-23, e.g. 17): "))
-    
-    # Convert to client's time
-    difference = cities[client_city] - cities[your_city]
-    client_time = your_time + difference
-    
-    # Fix if over 24 or under 0
+    your_time = int(input(f"What time do you want to meet? (0-23, e.g. 17): "))
+
+    # Get real time difference using real world timezones
+    now = datetime.now()
+    your_tz = ZoneInfo(cities[your_city])
+    client_tz = ZoneInfo(cities[client_city])
+
+    # Calculate offset difference
+    your_offset = datetime.now(your_tz).utcoffset().total_seconds() / 3600
+    client_offset = datetime.now(client_tz).utcoffset().total_seconds() / 3600
+    diff = int(client_offset - your_offset)
+
+    client_time = your_time + diff
     if client_time >= 24:
-        client_time = client_time - 24
+        client_time -= 24
     if client_time < 0:
-        client_time = client_time + 24
+        client_time += 24
 
     print(f"\n✅ RESULT:")
-    print(f"If you meet at {your_time}:00 in {your_city},")
-    print(f"It will be {client_time}:00 in {client_city}.")
+    print(f"{your_time}:00 in {your_city.title()} = {client_time}:00 in {client_city.title()}")
 
-    # Best time advice
     if 9 <= client_time <= 17:
-        print(f"Perfect! {client_city} is at work, good time to meet.")
+        print("Perfect! They are at work.")
     elif client_time < 9:
-        print(f"Too early for {client_city}, they are still sleeping. Try later.")
+        print("Too early for them, they are still sleeping. Try later.")
     else:
-        print(f"Too late for {client_city}, they are off work. Try earlier.")
+        print("Too late for them, they are off work. Try earlier.")
 else:
-    print("Sorry, city not found. Try Nairobi, New York, London, Tokyo...")
+    print("Hmm, I don't have that city yet. Try another big city - Lagos, Berlin, Chicago, Sydney...")
+    print(f"Available: {', '.join([c.title() for c in cities.keys()][:10])}... and 30+ more")
